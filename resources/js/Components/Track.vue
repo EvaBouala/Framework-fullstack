@@ -13,6 +13,7 @@
         </small>
         <p
           class="mt-5"
+          @click.stop
         >
             <Link
                 v-if="$page.props.isAdmin"

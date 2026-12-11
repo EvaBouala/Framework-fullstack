@@ -1,0 +1,52 @@
+Sons issus de Wikimedia Commons. Les fichiers .ogg et .wav d'origine ont été convertis en MP3 par Wikimedia.
+Les titres affichés dans l'application sont fantaisistes.
+
+canard-coin.mp3
+  Auteur : Jonathon Jongsma
+  Licence : CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
+  Source : https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC62258.mp3
+
+canard-concert.mp3
+  Auteur : Jonathon Jongsma
+  Licence : CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
+  Source : https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_XC112828.mp3
+
+canard-ornitho.mp3
+  Auteur : Alacave62
+  Licence : CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source : https://commons.wikimedia.org/wiki/File:Canard-ornitho'log.ogg
+
+canard-bain.mp3
+  Auteur : Dragonhawk12
+  Licence : CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source : https://commons.wikimedia.org/wiki/File:Rubber_Duck_Squeaker.ogg
+
+oie.mp3
+  Auteur : Antonio Xeira
+  Licence : CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
+  Source : https://commons.wikimedia.org/wiki/File:Branta_canadensis_-_Canada_Goose_XC388771.mp3
+
+scheming-weasel.mp3
+  Auteur : Kevin MacLeod
+  Licence : CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+  Source : https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Scheming_Weasel_(faster).wav
+
+schmetterling.mp3
+  Auteur : Kevin MacLeod
+  Licence : CC BY 3.0 - https://creativecommons.org/licenses/by/3.0/
+  Source : https://commons.wikimedia.org/wiki/File:Kevin_MacLeod_-_Schmetterling.ogg
+
+rickroll-fr.mp3
+  Auteur : Golmore (Lingua Libre)
+  Licence : CC0 - https://creativecommons.org/publicdomain/zero/1.0/
+  Source : https://commons.wikimedia.org/wiki/File:LL-Q150_(fra)-Golmore-rickroll.wav
+
+rickroll-en.mp3
+  Auteur : Vealhurl (Lingua Libre)
+  Licence : CC BY-SA 4.0 - https://creativecommons.org/licenses/by-sa/4.0/
+  Source : https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-rickroll.wav
+
+rickroll-nl.mp3
+  Auteur : Zombymario
+  Licence : CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
+  Source : https://commons.wikimedia.org/wiki/File:Rickroll_wiki.ogg

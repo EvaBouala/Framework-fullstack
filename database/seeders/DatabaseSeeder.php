@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Track;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -24,6 +23,6 @@ class DatabaseSeeder extends Seeder
             'admin' => true,
         ]);
 
-        Track::factory(50)->create();
+        $this->call(TrackSeeder::class);
     }
 }
