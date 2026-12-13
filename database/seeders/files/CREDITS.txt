@@ -50,3 +50,9 @@ rickroll-nl.mp3
   Auteur : Zombymario
   Licence : CC BY-SA 3.0 - https://creativecommons.org/licenses/by-sa/3.0/
   Source : https://commons.wikimedia.org/wiki/File:Rickroll_wiki.ogg
+
+Fichiers audio et images fournis pour le projet; la personne qui les a fournis a confirmé ses droits de redistribution sur GitHub :
+
+ou-iia.mp3, ou-iia.jpg
+chicken.mp3, chicken.jpg
+mj.mp3, mj.webp
