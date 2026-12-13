@@ -4,6 +4,10 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 
 defineProps({
     apiKeys: Array,
+    newApiKey: {
+        type: String,
+        default: null,
+    },
 });
 </script>
 
@@ -24,6 +28,18 @@ defineProps({
         </template>
 
         <div class="max-w-7xl mx-auto py-10 sm:px-6 lg:px-8">
+            <div v-if="newApiKey" class="mb-6 rounded border border-green-200 bg-green-50 p-6 text-green-900">
+                <h3 class="font-semibold">
+                    Clé API créée
+                </h3>
+                <p class="mt-1 text-sm">
+                    Copie cette clé maintenant. Elle ne sera plus affichée ensuite.
+                </p>
+                <code class="mt-3 block break-all rounded bg-white p-3 font-mono text-sm">
+                    {{ newApiKey }}
+                </code>
+            </div>
+
             <div v-if="apiKeys.length === 0" class="rounded bg-white p-6 shadow">
                 Aucune clé API pour le moment.
             </div>
@@ -39,9 +55,6 @@ defineProps({
                             <h3 class="font-semibold text-lg text-gray-800">
                                 {{ apiKey.name }}
                             </h3>
-                            <p class="mt-2 break-all font-mono text-sm text-gray-600">
-                                {{ apiKey.key }}
-                            </p>
                         </div>
                         <div class="flex shrink-0 gap-4">
                             <Link

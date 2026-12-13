@@ -9,6 +9,8 @@ class ApiKey extends Model
 {
     protected $fillable = ['uuid', 'user_id', 'name', 'key'];
 
+    protected $hidden = ['key'];
+
     public function getRouteKeyName(): string
     {
         return 'uuid';

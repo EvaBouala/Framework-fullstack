@@ -24,14 +24,30 @@ test('authenticated users can create rename and delete their api keys', function
 
     $this->post(route('api-keys.store'), ['name' => 'Application'])
         ->assertSessionHasNoErrors()
-        ->assertRedirect(route('api-keys.index'));
+        ->assertRedirect(route('api-keys.index'))
+        ->assertSessionHas('newApiKey');
 
     $apiKey = ApiKey::sole();
+    $plainKey = session('newApiKey');
 
     expect($apiKey->user_id)->toBe($user->id)
         ->and($apiKey->name)->toBe('Application')
         ->and($apiKey->uuid)->not->toBeEmpty()
-        ->and($apiKey->key)->not->toBeEmpty();
+        ->and($apiKey->key)->toBe('sha256:'.hash('sha256', $plainKey))
+        ->and($apiKey->key)->not->toBe($plainKey);
+
+    $this->get(route('api-keys.index'))
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('ApiKeys/Index')
+            ->where('newApiKey', $plainKey)
+            ->missing('apiKeys.0.key')
+        );
+
+    $this->get(route('api-keys.index'))
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('ApiKeys/Index')
+            ->where('newApiKey', null)
+        );
 
     $this->get(route('api-keys.edit', $apiKey))
         ->assertOk()
@@ -58,7 +74,7 @@ test('api keys are only visible and manageable by their owner', function () {
     $apiKey = $owner->apiKeys()->create([
         'uuid' => (string) Str::uuid(),
         'name' => 'Private key',
-        'key' => Str::random(64),
+        'key' => 'sha256:'.hash('sha256', Str::random(64)),
     ]);
 
     $this->actingAs($otherUser)

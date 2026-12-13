@@ -4,9 +4,15 @@ use App\Models\Track;
 use App\Models\User;
 use Illuminate\Support\Str;
 
-test('authenticated users receive their playlists with their tracks as json', function () {
+test('a valid api key returns its users playlists with their tracks as json', function () {
     $user = User::factory()->create();
     $otherUser = User::factory()->create();
+    $plainKey = Str::random(64);
+    $apiKey = $user->apiKeys()->create([
+        'uuid' => (string) Str::uuid(),
+        'name' => 'Test key',
+        'key' => 'sha256:'.hash('sha256', $plainKey),
+    ]);
     $playlist = $user->playlists()->create([
         'uuid' => (string) Str::uuid(),
         'title' => 'My playlist',
@@ -19,8 +25,7 @@ test('authenticated users receive their playlists with their tracks as json', fu
         'title' => 'Another user playlist',
     ]);
 
-    $this->actingAs($user)
-        ->getJson('/api/playlists')
+    $this->getJson('/api/playlists', ['x-api-key' => $plainKey])
         ->assertOk()
         ->assertJsonCount(1)
         ->assertJsonPath('0.uuid', $playlist->uuid)
@@ -29,21 +34,15 @@ test('authenticated users receive their playlists with their tracks as json', fu
         ->assertJsonPath('0.tracks.0.title', 'My track');
 });
 
-test('guests cannot access playlists through the api', function () {
+test('requests without an api key cannot access playlists', function () {
     $this->getJson('/api/playlists')
         ->assertUnauthorized();
 });
 
-test('authenticated first-party users can open the playlists api in a browser', function () {
+test('requests with an invalid api key cannot access playlists', function () {
     $user = User::factory()->create();
 
-    $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password',
-    ])->assertRedirect();
-
-    $this->withHeader('Referer', 'http://127.0.0.1:8000/')
-        ->get('/api/playlists')
-        ->assertOk()
-        ->assertJson([]);
+    $this->actingAs($user)
+        ->getJson('/api/playlists', ['x-api-key' => 'invalid-key'])
+        ->assertUnauthorized();
 });
