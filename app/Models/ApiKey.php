@@ -9,6 +9,11 @@ class ApiKey extends Model
 {
     protected $fillable = ['uuid', 'user_id', 'name', 'key'];
 
+    public function getRouteKeyName(): string
+    {
+        return 'uuid';
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

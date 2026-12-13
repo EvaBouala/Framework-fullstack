@@ -22,6 +22,25 @@
                             class="rounded-md px-3 py-2 text-sm font-medium"
                             :class="[route().current().includes('playlists.') ? 'text-white' : 'text-gray-500']"
                         >Mes playlists</Link>
+                        <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('api-keys.index')"
+                            class="rounded-md px-3 py-2 text-sm font-medium"
+                            :class="[route().current('api-keys.*') ? 'text-white' : 'text-gray-500']"
+                        >Clés API</Link>
+                        <Link
+                            v-if="$page.props.auth.user"
+                            :href="route('api-tokens.index')"
+                            class="rounded-md px-3 py-2 text-sm font-medium"
+                            :class="[route().current('api-tokens.*') ? 'text-white' : 'text-gray-500']"
+                        >Tokens Sanctum</Link>
+                        <a
+                            v-if="$page.props.auth.user"
+                            href="/api/playlists"
+                            target="_blank"
+                            rel="noopener"
+                            class="rounded-md px-3 py-2 text-sm font-medium text-gray-500 hover:text-white"
+                        >API playlists (JSON)</a>
                     </div>
                     </div>
                 </div>
