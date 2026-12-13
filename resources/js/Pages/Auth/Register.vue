@@ -11,6 +11,7 @@ import TextInput from '@/Components/TextInput.vue';
 const form = useForm({
     name: '',
     email: '',
+    professor_code: '',
     password: '',
     password_confirmation: '',
     terms: false,
@@ -18,7 +19,7 @@ const form = useForm({
 
 const submit = () => {
     form.post(route('register'), {
-        onFinish: () => form.reset('password', 'password_confirmation'),
+        onFinish: () => form.reset('professor_code', 'password', 'password_confirmation'),
     });
 };
 </script>
@@ -57,6 +58,21 @@ const submit = () => {
                     autocomplete="username"
                 />
                 <InputError class="mt-2" :message="form.errors.email" />
+            </div>
+
+            <div class="mt-4">
+                <InputLabel for="professor_code" value="Code professeur (facultatif)" />
+                <TextInput
+                    id="professor_code"
+                    v-model="form.professor_code"
+                    type="password"
+                    class="mt-1 block w-full"
+                    autocomplete="off"
+                />
+                <p class="mt-1 text-sm text-gray-600">
+                    Laisse ce champ vide pour créer un compte normal.
+                </p>
+                <InputError class="mt-2" :message="form.errors.professor_code" />
             </div>
 
             <div class="mt-4">

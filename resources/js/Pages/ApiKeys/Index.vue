@@ -4,6 +4,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 
 defineProps({
     apiKeys: Array,
+    isAdmin: Boolean,
     newApiKey: {
         type: String,
         default: null,
@@ -12,11 +13,11 @@ defineProps({
 </script>
 
 <template>
-    <AppLayout title="Mes clés API">
+    <AppLayout :title="isAdmin ? 'Clés API' : 'Mes clés API'">
         <template #header>
             <div class="flex items-center justify-between">
                 <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Mes clés API
+                    {{ isAdmin ? 'Clés API de tous les utilisateurs' : 'Mes clés API' }}
                 </h2>
                 <Link
                     :href="route('api-keys.create')"
@@ -40,6 +41,10 @@ defineProps({
                 </code>
             </div>
 
+            <p v-if="isAdmin" class="mb-6 text-sm text-gray-600">
+                Tu peux consulter les propriétaires et les noms, mais pas les valeurs des clés API.
+            </p>
+
             <div v-if="apiKeys.length === 0" class="rounded bg-white p-6 shadow">
                 Aucune clé API pour le moment.
             </div>
@@ -55,8 +60,14 @@ defineProps({
                             <h3 class="font-semibold text-lg text-gray-800">
                                 {{ apiKey.name }}
                             </h3>
+                            <p v-if="isAdmin" class="mt-1 text-sm text-gray-600">
+                                Propriétaire : {{ apiKey.user.name }}
+                            </p>
+                            <p class="mt-1 text-sm text-gray-600">
+                                Créée le {{ apiKey.created_at }}
+                            </p>
                         </div>
-                        <div class="flex shrink-0 gap-4">
+                        <div v-if="apiKey.user_id === $page.props.auth.user.id" class="flex shrink-0 gap-4">
                             <Link
                                 :href="route('api-keys.edit', { api_key: apiKey.uuid })"
                                 class="text-blue-600 hover:text-blue-800"

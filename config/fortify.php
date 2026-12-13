@@ -132,6 +132,7 @@ return [
     */
 
     'views' => true,
+    'admin_registration_code' => env('PROFESSOR_ADMIN_CODE'),
 
     /*
     |--------------------------------------------------------------------------

@@ -19,6 +19,21 @@ test('home page lists only displayed tracks', function () {
     );
 });
 
+test('admin can see hidden tracks in the catalogue', function () {
+    $admin = User::factory()->create(['admin' => true]);
+    Track::factory()->create(['display' => true]);
+    Track::factory()->create(['display' => false]);
+
+    $this->actingAs($admin)
+        ->get(route('tracks.index'))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Tracks/Index')
+            ->where('isAdmin', true)
+            ->has('tracks', 2)
+        );
+});
+
 test('guests are redirected to login when deleting a track', function () {
     $track = Track::factory()->create();
 

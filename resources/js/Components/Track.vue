@@ -11,6 +11,9 @@
         <small class="text-gray-700 text-base">
           {{ track.artist }}
         </small>
+        <p v-if="!track.display" class="mt-2 text-sm font-medium text-amber-700">
+            Masquée
+        </p>
         <p
           class="mt-5"
           @click.stop

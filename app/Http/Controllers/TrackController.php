@@ -9,12 +9,16 @@ use Inertia\Inertia;
 
 class TrackController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $tracks = Track::where('display', true)->orderBy('created_at', 'DESC')->get();
+        $tracks = Track::query()
+            ->when(! $request->user()?->admin, fn ($query) => $query->where('display', true))
+            ->orderBy('created_at', 'DESC')
+            ->get();
 
         return Inertia::render('Tracks/Index', [
             'tracks' => $tracks,
+            'isAdmin' => (bool) $request->user()?->admin,
         ]);
     }
 

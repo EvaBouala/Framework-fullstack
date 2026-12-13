@@ -1,7 +1,7 @@
 <template>
     <MusicLayout>
         <template #title>
-            Mes playlists
+            {{ isAdmin ? 'Toutes les playlists' : 'Mes playlists' }}
         </template>
 
         <template #action>
@@ -20,19 +20,27 @@
             >
                 {{ playlist.title }} -
                 {{ playlist.tracks_count }} musiques -
-                <Link
-                    :href="route('playlists.edit', { playlist: playlist })"
-                >
-                    Modifier
-                </Link> -
-                <Link
-                    :href="route('playlists.destroy', { playlist: playlist })"
-                    as="button"
-                    method="delete"
-                    preserve-scroll
-                >
-                    Supprimer
-                </Link>
+                <span v-if="isAdmin" class="text-gray-600">
+                    Créée par {{ playlist.user.name }}
+                </span>
+                <ul v-if="isAdmin" class="ml-6 list-disc">
+                    <li v-for="track in playlist.tracks" :key="track.uuid">
+                        {{ track.title }} — {{ track.artist }}
+                    </li>
+                </ul>
+                <template v-if="!isAdmin || playlist.user_id === currentUserId">
+                    <Link :href="route('playlists.edit', { playlist: playlist })">
+                        Modifier
+                    </Link> -
+                    <Link
+                        :href="route('playlists.destroy', { playlist: playlist })"
+                        as="button"
+                        method="delete"
+                        preserve-scroll
+                    >
+                        Supprimer
+                    </Link>
+                </template>
             </div>
         </template>
     </MusicLayout>
@@ -45,6 +53,8 @@
         name: 'Index',
         props: {
             playlists: Array,
+            isAdmin: Boolean,
+            currentUserId: Number,
         },
         components: {
             MusicLayout,

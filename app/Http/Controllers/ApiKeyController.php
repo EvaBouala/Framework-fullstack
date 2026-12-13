@@ -12,8 +12,18 @@ class ApiKeyController extends Controller
 {
     public function index(Request $request): Response
     {
+        $isAdmin = (bool) $request->user()->admin;
+        $apiKeys = ApiKey::query()->latest();
+
+        if ($isAdmin) {
+            $apiKeys->with('user:id,name');
+        } else {
+            $apiKeys->where('user_id', $request->user()->id);
+        }
+
         return Inertia::render('ApiKeys/Index', [
-            'apiKeys' => $request->user()->apiKeys()->latest()->get(),
+            'apiKeys' => $apiKeys->get(),
+            'isAdmin' => $isAdmin,
             'newApiKey' => $request->session()->pull('newApiKey'),
         ]);
     }

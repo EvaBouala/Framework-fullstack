@@ -15,16 +15,22 @@ class PlaylistController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $user = request()->user();
-        $playlists = $user->playlists()->withCount('tracks')->get();
+        $user = $request->user();
+        $isAdmin = (bool) $user->admin;
+        $playlists = Playlist::query()->withCount('tracks');
 
-        // $playlists = $user->playlists()->where('id', '>', 10)->get();
-        // $rockPlaylist = $user->playlists()->where('title', 'Rock')->first();
+        if ($isAdmin) {
+            $playlists->with(['user:id,name', 'tracks:id,uuid,title,artist']);
+        } else {
+            $playlists->where('user_id', $user->id);
+        }
 
         return Inertia::render('Playlists/Index', [
-            'playlists' => $playlists,
+            'playlists' => $playlists->latest()->get(),
+            'isAdmin' => $isAdmin,
+            'currentUserId' => $user->id,
         ]);
     }
 
@@ -73,8 +79,9 @@ class PlaylistController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Playlist $playlist)
+    public function edit(Request $request, Playlist $playlist)
     {
+        $this->ensureOwner($request, $playlist);
         $tracks = Track::where('display', true)->get();
 
         return Inertia::render('Playlists/Edit', [
@@ -88,6 +95,7 @@ class PlaylistController extends Controller
      */
     public function update(PlaylistRequest $request, Playlist $playlist)
     {
+        $this->ensureOwner($request, $playlist);
         $tracks = Track::whereIn('uuid', $request->tracks)->where('display', true)->get();
 
         if ($tracks->count() !== count($request->tracks)) {
@@ -105,11 +113,17 @@ class PlaylistController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Playlist $playlist)
+    public function destroy(Request $request, Playlist $playlist)
     {
+        $this->ensureOwner($request, $playlist);
         $playlist->tracks()->detach();
         $playlist->delete();
 
         return redirect()->back();
+    }
+
+    private function ensureOwner(Request $request, Playlist $playlist): void
+    {
+        abort_unless((int) $playlist->getAttribute('user_id') === (int) $request->user()->id, 404);
     }
 }
